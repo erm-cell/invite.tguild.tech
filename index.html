@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[t]guild Invitations | Online invitations made simple</title>
+<meta name="description" content="Beautiful online invitations for weddings, birthdays, graduations and events. Guest names, RSVP, maps, music and gallery. Made by [t]guild.">
+<meta property="og:title" content="[t]guild Invitations">
+<meta property="og:description" content="Online invitations made simple. Share once, reach everyone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='%23fff' text-anchor='middle'%3E[t]%3C/text%3E%3C/svg%3E">
+<style>
+:root{--b:#2563eb;--bd:#1e3a8a;--y:#ebda25;--ink:#0f172a;--mut:#475569;--bg:#f8fafc;--w:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--b);text-decoration:none}
+.logo span{color:var(--ink);font-weight:600;font-size:.9rem;margin-left:6px}
+nav{display:flex;align-items:center;gap:18px;font-size:.92rem}
+nav a{text-decoration:none;color:var(--mut)}
+nav a:hover{color:var(--b)}
+.lang{border:1px solid #cbd5e1;background:var(--w);border-radius:999px;padding:5px 12px;font-weight:600;cursor:pointer;color:var(--ink)}
+.btn{display:inline-block;background:var(--y);color:var(--ink);font-weight:700;padding:13px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.btn.alt{background:var(--b);color:#fff}
+.hero{background:var(--b);color:#fff;padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{font-size:1.1rem;opacity:.95;margin-bottom:26px;max-width:480px}
+.phone{width:250px;margin:0 auto;background:#0b1220;border-radius:34px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(3deg)}
+.screen{background:#fffdf5;border-radius:26px;color:var(--ink);text-align:center;padding:34px 18px;min-height:420px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.screen small{letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-size:.65rem}
+.screen h3{font-family:Georgia,serif;font-size:1.9rem;color:var(--bd);line-height:1.15}
+.screen .d{font-size:.85rem;color:var(--mut)}
+.screen .chip{margin-top:8px;font-size:.75rem;background:var(--b);color:#fff;border-radius:999px;padding:8px 14px;align-self:center}
+.screen .guest{font-size:.8rem;background:#fef9c3;border-radius:10px;padding:8px}
+section{padding:64px 0}
+h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:8px;text-align:center}
+.sub{text-align:center;color:var(--mut);margin-bottom:36px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--w);border:1px solid #e2e8f0;border-radius:16px;padding:20px}
+.card b{display:block;margin-bottom:4px;color:var(--bd)}
+.card p{font-size:.92rem;color:var(--mut)}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--y);font-weight:800;margin-bottom:10px}
+.themes .t{border-radius:16px;min-height:200px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.themes .t b{font-family:Georgia,serif;font-size:1.3rem}
+.themes .t span{font-size:.8rem;opacity:.9}
+.t1{background:linear-gradient(160deg,#1e3a8a,#2563eb)}
+.t2{background:linear-gradient(160deg,#0f172a,#334155)}
+.t3{background:linear-gradient(160deg,#b45309,#d97706)}
+.t4{background:linear-gradient(160deg,#065f46,#10b981)}
+.t5{background:linear-gradient(160deg,#9d174d,#ec4899)}
+.t6{background:linear-gradient(160deg,#4c1d95,#8b5cf6)}
+.price{max-width:760px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pk{background:var(--w);border:2px solid #e2e8f0;border-radius:18px;padding:26px}
+.pk.hot{border-color:var(--b)}
+.pk h3{color:var(--bd)}
+.pk .was{text-decoration:line-through;color:var(--mut)}
+.pk .now{font-size:2rem;font-weight:800;color:var(--b)}
+.pk ul{list-style:none;padding:0;margin:16px 0 22px;font-size:.93rem}
+.pk li{padding:5px 0;border-bottom:1px dashed #e2e8f0}
+.pk li:before{content:"\2713  ";color:var(--b);font-weight:700}
+.add{max-width:760px;margin:26px auto 0;text-align:center;color:var(--mut);font-size:.93rem}
+details{background:var(--w);border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:0 auto 10px;max-width:760px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--mut);font-size:.93rem}
+.cta{background:var(--bd);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{opacity:.9;margin-bottom:22px}
+footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--mut)}
+footer a{margin:0 8px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}nav a.h{display:none}.phone{transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.chip{border:1px solid #cbd5e1;background:var(--w);border-radius:999px;padding:7px 14px;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+.themes .t a{margin-top:10px;align-self:flex-start;background:var(--y);color:var(--ink);font-weight:700;font-size:.8rem;padding:7px 14px;border-radius:999px;text-decoration:none}
+.t7{background:linear-gradient(160deg,#78350f,#ca8a04)}
+.t8{background:linear-gradient(160deg,#0e7490,#67e8f9)}
+.t9{background:linear-gradient(160deg,#be123c,#fb7185)}
+.t10{background:linear-gradient(160deg,#7c2d12,#b91c1c)}
+.t11{background:linear-gradient(160deg,#1e293b,#0ea5e9)}
+.t12{background:linear-gradient(160deg,#166534,#a3e635)}
+.t8,.t12{color:var(--ink)!important}
+.banner{margin-top:28px;background:var(--bd);color:#fff;border-radius:18px;padding:24px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner p{opacity:.9;font-size:.93rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#">[t]guild<span>Invitations</span></a>
+<nav>
+<a class="h" href="#features" data-id="Fitur">Features</a>
+<a class="h" href="#themes" data-id="Katalog">Catalogue</a>
+<a class="h" href="#pricing" data-id="Harga">Pricing</a>
+<button class="lang" id="lang" type="button" aria-label="Switch language">ID</button>
+</nav></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<div>
+<h1 data-id="Undangan online. <em>Sekali buat, bagikan ke semua.</em>">Online invitations. <em>Made once, shared with everyone.</em></h1>
+<p data-id="Pernikahan, ulang tahun, wisuda, dan acara lainnya. Nama tamu personal, RSVP, peta, musik, dan galeri dalam satu tautan.">Weddings, birthdays, graduations and events. Personal guest names, RSVP, maps, music and gallery in one link.</p>
+<a class="btn" href="https://wa.me/6283177610112?text=Hi%20%5Bt%5Dguild%2C%20I%20want%20an%20online%20invitation" data-id="Pesan via WhatsApp">Order on WhatsApp</a>
+</div>
+<div class="phone"><div class="screen">
+<small data-id="Anda diundang">You are invited</small>
+<h3>Aira &amp; Dimas</h3>
+<div class="d">12 . 04 . 2027</div>
+<div class="guest" data-id="Kepada Yth. Bapak/Ibu Tamu">Dear Mr/Ms Guest</div>
+<div class="chip" data-id="Buka undangan">Open invitation</div>
+</div></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+<h2 data-id="Semua yang dibutuhkan undanganmu">Everything your invitation needs</h2>
+<p class="sub" data-id="Dibuat ringan, cepat dibuka, nyaman di semua ponsel.">Light, fast to open, comfortable on every phone.</p>
+<div class="grid">
+<div class="card"><b data-id="Nama tamu personal">Personal guest names</b><p data-id="Satu tautan per tamu, tanpa batas.">One link per guest, unlimited.</p></div>
+<div class="card"><b>RSVP</b><p data-id="Tamu konfirmasi hadir dan kirim ucapan langsung.">Guests confirm attendance and send wishes directly.</p></div>
+<div class="card"><b data-id="Peta lokasi">Map directions</b><p data-id="Tombol langsung ke Google Maps.">One tap to Google Maps.</p></div>
+<div class="card"><b data-id="Musik latar">Background music</b><p data-id="Putar otomatis lagu pilihanmu.">Your chosen song plays automatically.</p></div>
+<div class="card"><b data-id="Galeri foto dan video">Photo and video gallery</b><p data-id="Bagikan momen favoritmu.">Share your favourite moments.</p></div>
+<div class="card"><b data-id="Hitung mundur">Countdown</b><p data-id="Pengingat menuju hari acara.">A reminder building up to the day.</p></div>
+<div class="card"><b data-id="Hadiah digital">Digital gift</b><p data-id="Terima hadiah secara non-tunai.">Receive gifts cashless.</p></div>
+<div class="card"><b data-id="Alat pengirim">Sender tool</b><p data-id="Kirim ke banyak tamu dengan cepat.">Send to many guests quickly.</p></div>
+</div></div></section>
+
+<section id="themes" style="background:#fff"><div class="wrap">
+<h2 data-id="Katalog tema">Theme catalogue</h2>
+<p class="sub" data-id="Pilih berdasarkan jenis acara. Dengan foto atau tanpa foto.">Browse by event type. With or without photos.</p>
+<div class="chips"><button class="chip on" data-f="all" type="button" data-id="Semua">All</button><button class="chip" data-f="wedding" type="button" data-id="Pernikahan">Wedding</button><button class="chip" data-f="exclusive" type="button" data-id="Eksklusif">Exclusive</button><button class="chip" data-f="art" type="button" data-id="Art">Art</button><button class="chip" data-f="motion" type="button" data-id="Motion Art">Motion Art</button><button class="chip" data-f="adat" type="button" data-id="Adat">Traditional</button><button class="chip" data-f="aqiqah" type="button" data-id="Aqiqah">Aqiqah</button><button class="chip" data-f="khitan" type="button" data-id="Khitan">Circumcision</button><button class="chip" data-f="birthday" type="button" data-id="Ulang tahun">Birthday</button><button class="chip" data-f="grad" type="button" data-id="Wisuda">Graduation</button></div>
+<div class="grid themes" id="tg"><div class="t t1" data-cat="wedding"><b>Biru Klasik</b><span data-id="Pernikahan">Wedding</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Biru%20Klasik" data-id="Pesan tema ini">Order this theme</a></div><div class="t t2" data-cat="exclusive"><b>Malam Elegan</b><span data-id="Eksklusif">Exclusive</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Malam%20Elegan" data-id="Pesan tema ini">Order this theme</a></div><div class="t t3" data-cat="birthday"><b>Senja Hangat</b><span data-id="Ulang tahun">Birthday</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Senja%20Hangat" data-id="Pesan tema ini">Order this theme</a></div><div class="t t4" data-cat="aqiqah"><b>Taman Segar</b><span data-id="Aqiqah">Aqiqah</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Taman%20Segar" data-id="Pesan tema ini">Order this theme</a></div><div class="t t5" data-cat="birthday"><b>Mawar Muda</b><span data-id="Ulang tahun">Birthday</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Mawar%20Muda" data-id="Pesan tema ini">Order this theme</a></div><div class="t t6" data-cat="grad"><b>Toga Ungu</b><span data-id="Wisuda">Graduation</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Toga%20Ungu" data-id="Pesan tema ini">Order this theme</a></div><div class="t t7" data-cat="exclusive"><b>Emas Kerajaan</b><span data-id="Eksklusif">Exclusive</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Emas%20Kerajaan" data-id="Pesan tema ini">Order this theme</a></div><div class="t t8" data-cat="art"><b>Lukisan Pagi</b><span data-id="Art">Art</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Lukisan%20Pagi" data-id="Pesan tema ini">Order this theme</a></div><div class="t t9" data-cat="motion"><b>Gerak Bunga</b><span data-id="Motion Art">Motion Art</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Gerak%20Bunga" data-id="Pesan tema ini">Order this theme</a></div><div class="t t10" data-cat="adat"><b>Songket Nusantara</b><span data-id="Adat">Traditional</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Songket%20Nusantara" data-id="Pesan tema ini">Order this theme</a></div><div class="t t11" data-cat="khitan"><b>Bulan Sabit</b><span data-id="Khitan">Circumcision</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Bulan%20Sabit" data-id="Pesan tema ini">Order this theme</a></div><div class="t t12" data-cat="aqiqah"><b>Langit Fajar</b><span data-id="Aqiqah">Aqiqah</span><a href="https://wa.me/6283177610112?text=I%20want%20theme%20Langit%20Fajar" data-id="Pesan tema ini">Order this theme</a></div></div>
+<div class="banner"><div><b data-id="Desain Custom">Custom design</b><p data-id="Punya desain impian? Kami wujudkan sesuai warna, font, dan ceritamu.">Have a dream design? We build it around your colours, fonts and story.</p></div>
+<a class="btn" href="https://wa.me/6283177610112?text=I%20want%20a%20custom%20invitation%20design" data-id="Tanya desain custom">Ask about custom</a></div>
+</div></section>
+
+<section><div class="wrap">
+<h2 data-id="Layanan lain">More services</h2>
+<p class="sub" data-id="Lengkapi acaramu.">Complete your event.</p>
+<div class="grid">
+<div class="card"><b data-id="Buku tamu digital QR">Digital guestbook with QR</b><p data-id="Tamu scan kode QR di lokasi untuk check-in dan tulis ucapan.">Guests scan a QR code at the venue to check in and leave wishes.</p></div>
+<div class="card"><b data-id="Acara non-pernikahan">Non-wedding events</b><p data-id="Ulang tahun, aqiqah, khitan, wisuda, dan acara kantor.">Birthdays, aqiqah, circumcision, graduation and company events.</p></div>
+<div class="card"><b data-id="Program reseller">Reseller program</b><p data-id="Jual ulang undangan kami dengan harga khusus. Tanya admin.">Resell our invitations at special rates. Ask the admin.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<h2 data-id="Cara pesan">How to order</h2>
+<p class="sub" data-id="Tiga langkah, selesai maksimal 2 hari kerja.">Three steps, done within 2 working days.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><b data-id="Pilih tema">Pick a theme</b><p data-id="Lihat demo dan catat nama tema.">Open a demo and note the theme name.</p></div>
+<div class="card"><span class="num">2</span><b data-id="Kirim data acara">Send your event details</b><p data-id="Nama, tanggal, lokasi, dan foto. Foto boleh menyusul.">Names, date, venue and photos. Photos can follow later.</p></div>
+<div class="card"><span class="num">3</span><b data-id="Terima tautan">Get your link</b><p data-id="Kami kirim tautan siap bagikan setelah pembayaran.">We send a ready-to-share link after payment.</p></div>
+</div></div></section>
+
+<section id="pricing" style="background:#fff"><div class="wrap">
+<h2 data-id="Harga">Pricing</h2>
+<p class="sub" data-id="Harga ramah, fitur lengkap.">Friendly prices, full features.</p>
+<div class="price">
+<div class="pk"><h3>Premium</h3><div class="was">Rp150.000</div><div class="now">Rp89.000</div>
+<ul>
+<li data-id="Tema pilihan">Chosen theme</li><li data-id="Nama tamu tanpa batas">Unlimited guest names</li><li>RSVP</li><li data-id="Peta, hitung mundur, musik">Map, countdown, music</li><li data-id="Galeri 16 file">Gallery of 16 files</li><li data-id="Aktif 6 bulan setelah acara">Active 6 months after the event</li>
+</ul><a class="btn alt" href="https://wa.me/6283177610112?text=I%20want%20the%20Premium%20invitation" data-id="Pilih paket">Choose plan</a></div>
+<div class="pk hot"><h3>Custom</h3><div class="was">Rp450.000</div><div class="now">Rp299.000</div>
+<ul>
+<li data-id="Semua fitur Premium">All Premium features</li><li data-id="Warna, font, dan ornamen sesuai maumu">Colours, fonts and ornaments your way</li><li data-id="Urutan bagian bisa diatur">Reorderable sections</li><li data-id="Aktif 12 bulan setelah acara">Active 12 months after the event</li>
+</ul><a class="btn" href="https://wa.me/6283177610112?text=I%20want%20the%20Custom%20invitation" data-id="Pilih paket">Choose plan</a></div>
+</div>
+<p class="add" data-id="Tambahan: Express 1 hari Rp50.000, foto ekstra mulai Rp25.000, RSVP via spreadsheet Rp50.000.">Add-ons: 1-day Express Rp50,000, extra photos from Rp25,000, RSVP via spreadsheet Rp50,000.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2 data-id="Pertanyaan umum">Common questions</h2><p class="sub"></p>
+<details><summary data-id="Apakah foto bisa menyusul?">Can photos come later?</summary><p data-id="Bisa. Ambil slot dulu, kirim foto setelah siap.">Yes. Book your slot first and send photos when ready.</p></details>
+<details><summary data-id="Bisa hapus bagian yang tidak dipakai?">Can unused sections be removed?</summary><p data-id="Bisa. Semua teks juga bisa diganti.">Yes. All text can be changed too.</p></details>
+<details><summary data-id="Bagaimana pembayaran?">How does payment work?</summary><p data-id="Bayar penuh di awal lewat transfer bank, lalu konfirmasi lewat WhatsApp.">Full payment upfront by bank transfer, then confirm on WhatsApp.</p></details>
+<details><summary data-id="Apakah bisa refund?">Can I get a refund?</summary><p data-id="Pembelian tidak dapat dikembalikan.">Purchases are non-refundable.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+<h2 data-id="Buat sekali, kirim berkali-kali">Create once, send again and again</h2>
+<p data-id="Mulai undanganmu hari ini.">Start your invitation today.</p>
+<a class="btn" href="https://wa.me/6283177610112?text=Hi%20%5Bt%5Dguild%2C%20I%20want%20an%20online%20invitation" data-id="Hubungi kami">Contact us</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>[t]guild Invitations . Tech made simple. Business made bigger.</p>
+<p><a href="mailto:cs@tguild.tech">cs@tguild.tech</a><a href="https://instagram.com/tguild.tech">Instagram</a><a href="https://tguild.tech">tguild.tech</a></p>
+</div></footer>
+
+<script>
+(function(){
+var els=document.querySelectorAll('[data-id]'),btn=document.getElementById('lang'),id=false;
+els.forEach(function(e){e.dataset.en=e.innerHTML});
+btn.addEventListener('click',function(){
+id=!id;
+els.forEach(function(e){e.innerHTML=id?e.dataset.id:e.dataset.en});
+document.documentElement.lang=id?'id':'en';
+btn.textContent=id?'EN':'ID';
+});
+var tg=document.querySelectorAll('#tg .t');
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+var f=c.dataset.f;tg.forEach(function(t){t.style.display=(f==='all'||t.dataset.cat===f||(f==='wedding'&&t.dataset.cat==='exclusive'))?'flex':'none'})})});
+})();
+</script>
+</body>
+</html>
